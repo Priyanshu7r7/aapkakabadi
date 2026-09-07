@@ -111,6 +111,21 @@ import { FormsModule } from '@angular/forms';
                 <div *ngIf="p.status === 'COMPLETED'" class="mt-3 text-right">
                    <button class="btn-complaint" (click)="complain(p.id)">Report an Issue</button>
                 </div>
+                <!-- Rating Section -->
+                <div *ngIf="p.status === 'COMPLETED'" class="rating-section mt-3">
+                  <div *ngIf="!p.rating" class="rate-prompt">
+                    <span class="text-sm fw-600 mb-1 d-block">Rate our service:</span>
+                    <div class="stars interactive">
+                      <span *ngFor="let star of [1,2,3,4,5]" (click)="ratePickup(p.id, star)">★</span>
+                    </div>
+                  </div>
+                  <div *ngIf="p.rating" class="rated-display">
+                    <span class="text-sm text-muted">You rated:</span>
+                    <div class="stars static">
+                      <span *ngFor="let star of [1,2,3,4,5]" [class.filled]="star <= p.rating">★</span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -150,8 +165,23 @@ import { FormsModule } from '@angular/forms';
     /* Typography */
     .section-title { font-size: 2rem; font-weight: 800; color: #0f172a; }
     .card-title { font-size: 1.5rem; font-weight: 800; color: #0f172a; }
-
-    /* Live Rates */
+    .r-price { font-size: 1.4rem; font-weight: 800; color: #10b981; margin: 0; }
+    
+    /* Ratings */
+    .rating-section { border-top: 1px dashed #e2e8f0; padding-top: 12px; }
+    .stars { color: #cbd5e1; font-size: 1.2rem; display: flex; gap: 4px; }
+    .stars.interactive span { cursor: pointer; transition: color 0.2s; }
+    .stars.interactive span:hover, .stars.interactive span:hover ~ span { color: #cbd5e1; }
+    .stars.interactive:hover span { color: #fbbf24; }
+    .stars.interactive span:hover ~ span { color: #cbd5e1 !important; }
+    
+    .stars.static span.filled { color: #fbbf24; }
+    .fw-600 { font-weight: 600; }
+    .d-block { display: block; }
+    .mt-3 { margin-top: 1rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    
+    /* Pickup List */
     .rates-grid { display: flex; gap: 20px; overflow-x: auto; padding-bottom: 10px; }
     .rate-card { 
       min-width: 200px; background: rgba(255,255,255,0.8); backdrop-filter: blur(10px);
@@ -162,7 +192,6 @@ import { FormsModule } from '@angular/forms';
     .rate-card:hover { transform: translateY(-5px); }
     .r-icon { font-size: 2.5rem; background: #f8fafc; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 15px; }
     .r-name { font-weight: 700; color: #475569; font-size: 1.1rem; }
-    .r-price { font-weight: 800; color: #10b981; font-size: 1.4rem; }
     .r-unit { font-size: 0.9rem; color: #94a3b8; font-weight: 500; }
 
     /* Dashboard Grid */
@@ -294,11 +323,27 @@ export class CustomerDashboardComponent implements OnInit {
   }
 
   getStatusColor(status: string) {
-    switch(status) {
-      case 'COMPLETED': return 'var(--success-color)';
-      case 'CANCELLED': return 'var(--error-color)';
-      default: return 'var(--secondary-color)';
-    }
+    status = status.toLowerCase();
+    if (status === 'pending') return '#f59e0b';
+    if (status === 'completed') return '#10b981';
+    if (status === 'cancelled') return '#ef4444';
+    return '#64748b';
+  }
+
+  ratePickup(pickupId: string, rating: number) {
+    this.http.post(`${this.apiUrl}/pickups/${pickupId}/rate`, {
+      rating: rating,
+      feedback: ""
+    }).subscribe({
+      next: () => {
+        const pickup = this.pickups.find(p => p.id === pickupId);
+        if (pickup) {
+          pickup.rating = rating;
+          this.cdr.detectChanges();
+        }
+      },
+      error: () => alert('Failed to submit rating. Please try again.')
+    });
   }
 
   getEmojiForScrapType(name: string): string {

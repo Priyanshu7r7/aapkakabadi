@@ -18,6 +18,7 @@ func NewPickupHandler(router *gin.RouterGroup, uc domain.PickupUsecase) {
 	{
 		customerGroup.POST("/", handler.SchedulePickup)
 		customerGroup.GET("/", handler.GetMyPickups)
+		customerGroup.POST("/:id/rate", handler.RatePickup)
 	}
 
 	adminGroup := router.Group("/admin/pickups")
@@ -96,4 +97,28 @@ func (h *PickupHandler) UpdateStatus(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusOK, gin.H{"message": "status updated"})
+}
+
+type ratePickupRequest struct {
+	Rating   int    `json:"rating" binding:"required,min=1,max=5"`
+	Feedback string `json:"feedback"`
+}
+
+func (h *PickupHandler) RatePickup(c *gin.Context) {
+	id := c.Param("id")
+	userID, _ := c.Get("userID")
+
+	var req ratePickupRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	err := h.pickupUsecase.RatePickup(c.Request.Context(), id, userID.(string), req.Rating, req.Feedback)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"message": "pickup rated successfully"})
 }

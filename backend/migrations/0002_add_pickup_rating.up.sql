@@ -1,0 +1,3 @@
+ALTER TABLE pickups
+ADD COLUMN rating INTEGER,
+ADD COLUMN feedback TEXT;

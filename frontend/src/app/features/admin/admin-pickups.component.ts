@@ -68,8 +68,16 @@ import { FormsModule } from '@angular/forms';
                   <div class="text-muted text-sm">🕰️ {{p.time_slot}}</div>
                 </td>
                 <td>
-                  <div class="fw-bold text-dark">{{p.user?.name}}</div>
-                  <div class="text-muted text-sm">📞 {{p.phone_number}}</div>
+                  <div class="user-info">
+                  <div class="avatar">{{p.user?.name?.charAt(0) || 'U'}}</div>
+                  <div>
+                    <div class="name">{{p.user?.name}}</div>
+                    <div class="phone">{{p.phone_number}}</div>
+                    <div *ngIf="p.rating" class="rating-stars" title="{{p.rating}} out of 5 stars">
+                      <span *ngFor="let star of [1,2,3,4,5]" [class.filled]="star <= p.rating">★</span>
+                    </div>
+                  </div>
+                </div>
                 </td>
                 <td>
                   <div class="fw-bold text-dark">{{getEmojiForScrapType(p.scrap_type?.name || '')}} {{p.scrap_type?.name}}</div>
@@ -122,6 +130,15 @@ import { FormsModule } from '@angular/forms';
     .bg-blue-100 { background: #dbeafe; } .text-blue-600 { color: #2563eb; }
     .bg-purple-100 { background: #f3e8ff; } .text-purple-600 { color: #9333ea; }
     .bg-amber-100 { background: #fef3c7; } .text-amber-600 { color: #d97706; }
+
+    .user-info { display: flex; align-items: center; gap: 12px; }
+    .avatar { width: 40px; height: 40px; border-radius: 12px; background: #e2e8f0; color: #475569; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; }
+    .name { font-weight: 700; color: #0f172a; }
+    .phone { font-size: 0.85rem; color: #64748b; }
+    .rating-stars { color: #cbd5e1; font-size: 0.9rem; margin-top: 2px; }
+    .rating-stars span.filled { color: #fbbf24; }
+    
+    .type-info { display: flex; align-items: center; gap: 10px; }
 
     /* Modern Table */
     .table-responsive { overflow-x: auto; }

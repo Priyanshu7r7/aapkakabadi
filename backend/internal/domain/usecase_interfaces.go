@@ -19,6 +19,7 @@ type PickupUsecase interface {
 	GetPickupsByUser(ctx context.Context, userID string) ([]*Pickup, error)
 	GetAllPickups(ctx context.Context) ([]*Pickup, error) // For admin
 	UpdatePickupStatus(ctx context.Context, id string, status PickupStatus) error
+	RatePickup(ctx context.Context, id string, userID string, rating int, feedback string) error
 }
 
 type ComplaintUsecase interface {

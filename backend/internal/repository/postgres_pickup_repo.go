@@ -30,7 +30,7 @@ func (p *postgresPickupRepo) Create(ctx context.Context, pickup *domain.Pickup) 
 
 func (p *postgresPickupRepo) GetByID(ctx context.Context, id string) (*domain.Pickup, error) {
 	query := `
-		SELECT p.id, p.user_id, p.scrap_type_id, p.approx_weight_kg, p.address, p.phone_number, p.scheduled_date, p.time_slot, p.status, p.created_at, p.updated_at,
+		SELECT p.id, p.user_id, p.scrap_type_id, p.approx_weight_kg, p.address, p.phone_number, p.scheduled_date, p.time_slot, p.status, p.rating, p.feedback, p.created_at, p.updated_at,
 		       s.name, s.current_rate_per_kg
 		FROM pickups p
 		JOIN scrap_types s ON p.scrap_type_id = s.id
@@ -38,7 +38,7 @@ func (p *postgresPickupRepo) GetByID(ctx context.Context, id string) (*domain.Pi
 	`
 	pickup := &domain.Pickup{ScrapType: &domain.ScrapType{}}
 	err := p.db.QueryRowContext(ctx, query, id).Scan(
-		&pickup.ID, &pickup.UserID, &pickup.ScrapTypeID, &pickup.ApproxWeightKg, &pickup.Address, &pickup.PhoneNumber, &pickup.ScheduledDate, &pickup.TimeSlot, &pickup.Status, &pickup.CreatedAt, &pickup.UpdatedAt,
+		&pickup.ID, &pickup.UserID, &pickup.ScrapTypeID, &pickup.ApproxWeightKg, &pickup.Address, &pickup.PhoneNumber, &pickup.ScheduledDate, &pickup.TimeSlot, &pickup.Status, &pickup.Rating, &pickup.Feedback, &pickup.CreatedAt, &pickup.UpdatedAt,
 		&pickup.ScrapType.Name, &pickup.ScrapType.CurrentRatePerKg,
 	)
 	if err != nil {
@@ -53,7 +53,7 @@ func (p *postgresPickupRepo) GetByID(ctx context.Context, id string) (*domain.Pi
 
 func (p *postgresPickupRepo) GetByUserID(ctx context.Context, userID string) ([]*domain.Pickup, error) {
 	query := `
-		SELECT p.id, p.user_id, p.scrap_type_id, p.approx_weight_kg, p.address, p.phone_number, p.scheduled_date, p.time_slot, p.status, p.created_at, p.updated_at,
+		SELECT p.id, p.user_id, p.scrap_type_id, p.approx_weight_kg, p.address, p.phone_number, p.scheduled_date, p.time_slot, p.status, p.rating, p.feedback, p.created_at, p.updated_at,
 		       s.name, s.current_rate_per_kg
 		FROM pickups p
 		JOIN scrap_types s ON p.scrap_type_id = s.id
@@ -70,7 +70,7 @@ func (p *postgresPickupRepo) GetByUserID(ctx context.Context, userID string) ([]
 	for rows.Next() {
 		pickup := &domain.Pickup{ScrapType: &domain.ScrapType{}}
 		if err := rows.Scan(
-			&pickup.ID, &pickup.UserID, &pickup.ScrapTypeID, &pickup.ApproxWeightKg, &pickup.Address, &pickup.PhoneNumber, &pickup.ScheduledDate, &pickup.TimeSlot, &pickup.Status, &pickup.CreatedAt, &pickup.UpdatedAt,
+			&pickup.ID, &pickup.UserID, &pickup.ScrapTypeID, &pickup.ApproxWeightKg, &pickup.Address, &pickup.PhoneNumber, &pickup.ScheduledDate, &pickup.TimeSlot, &pickup.Status, &pickup.Rating, &pickup.Feedback, &pickup.CreatedAt, &pickup.UpdatedAt,
 			&pickup.ScrapType.Name, &pickup.ScrapType.CurrentRatePerKg,
 		); err != nil {
 			return nil, err
@@ -83,7 +83,7 @@ func (p *postgresPickupRepo) GetByUserID(ctx context.Context, userID string) ([]
 
 func (p *postgresPickupRepo) GetAll(ctx context.Context) ([]*domain.Pickup, error) {
 	query := `
-		SELECT p.id, p.user_id, p.scrap_type_id, p.approx_weight_kg, p.address, p.phone_number, p.scheduled_date, p.time_slot, p.status, p.created_at, p.updated_at,
+		SELECT p.id, p.user_id, p.scrap_type_id, p.approx_weight_kg, p.address, p.phone_number, p.scheduled_date, p.time_slot, p.status, p.rating, p.feedback, p.created_at, p.updated_at,
 		       s.name, s.current_rate_per_kg, u.name, u.phone_number
 		FROM pickups p
 		JOIN scrap_types s ON p.scrap_type_id = s.id
@@ -103,7 +103,7 @@ func (p *postgresPickupRepo) GetAll(ctx context.Context) ([]*domain.Pickup, erro
 			User:      &domain.User{},
 		}
 		if err := rows.Scan(
-			&pickup.ID, &pickup.UserID, &pickup.ScrapTypeID, &pickup.ApproxWeightKg, &pickup.Address, &pickup.PhoneNumber, &pickup.ScheduledDate, &pickup.TimeSlot, &pickup.Status, &pickup.CreatedAt, &pickup.UpdatedAt,
+			&pickup.ID, &pickup.UserID, &pickup.ScrapTypeID, &pickup.ApproxWeightKg, &pickup.Address, &pickup.PhoneNumber, &pickup.ScheduledDate, &pickup.TimeSlot, &pickup.Status, &pickup.Rating, &pickup.Feedback, &pickup.CreatedAt, &pickup.UpdatedAt,
 			&pickup.ScrapType.Name, &pickup.ScrapType.CurrentRatePerKg,
 			&pickup.User.Name, &pickup.User.PhoneNumber,
 		); err != nil {
@@ -119,5 +119,11 @@ func (p *postgresPickupRepo) GetAll(ctx context.Context) ([]*domain.Pickup, erro
 func (p *postgresPickupRepo) UpdateStatus(ctx context.Context, id string, status domain.PickupStatus) error {
 	query := `UPDATE pickups SET status = $1, updated_at = CURRENT_TIMESTAMP WHERE id = $2`
 	_, err := p.db.ExecContext(ctx, query, status, id)
+	return err
+}
+
+func (p *postgresPickupRepo) RatePickup(ctx context.Context, id string, rating int, feedback string) error {
+	query := `UPDATE pickups SET rating = $1, feedback = $2, updated_at = CURRENT_TIMESTAMP WHERE id = $3`
+	_, err := p.db.ExecContext(ctx, query, rating, feedback, id)
 	return err
 }

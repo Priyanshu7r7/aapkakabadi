@@ -22,6 +22,7 @@ type PickupRepository interface {
 	GetByUserID(ctx context.Context, userID string) ([]*Pickup, error)
 	GetAll(ctx context.Context) ([]*Pickup, error)
 	UpdateStatus(ctx context.Context, id string, status PickupStatus) error
+	RatePickup(ctx context.Context, id string, rating int, feedback string) error
 }
 
 type ComplaintRepository interface {

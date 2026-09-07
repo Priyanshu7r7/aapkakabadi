@@ -56,6 +56,8 @@ type Pickup struct {
 	ScheduledDate  time.Time    `json:"scheduled_date"`
 	TimeSlot       string       `json:"time_slot"`
 	Status         PickupStatus `json:"status"`
+	Rating         *int         `json:"rating,omitempty"`
+	Feedback       *string      `json:"feedback,omitempty"`
 	CreatedAt      time.Time    `json:"created_at"`
 	UpdatedAt      time.Time    `json:"updated_at"`
 

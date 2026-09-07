@@ -48,3 +48,11 @@ func (p *pickupUsecase) GetAllPickups(ctx context.Context) ([]*domain.Pickup, er
 func (p *pickupUsecase) UpdatePickupStatus(ctx context.Context, id string, status domain.PickupStatus) error {
 	return p.pickupRepo.UpdateStatus(ctx, id, status)
 }
+
+func (p *pickupUsecase) RatePickup(ctx context.Context, id string, userID string, rating int, feedback string) error {
+	// Optional validation: check if pickup belongs to user and is COMPLETED
+	// pickup, err := p.pickupRepo.GetByID(ctx, id)
+	// if err != nil { return err }
+	// if pickup.UserID != userID || pickup.Status != domain.StatusCompleted { return errors.New("cannot rate this pickup") }
+	return p.pickupRepo.RatePickup(ctx, id, rating, feedback)
+}
