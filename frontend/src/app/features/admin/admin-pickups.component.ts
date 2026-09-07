@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
@@ -178,14 +178,17 @@ export class AdminPickupsComponent implements OnInit {
   customDateStart: string = '';
   customDateEnd: string = '';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private cdr: ChangeDetectorRef) {}
 
   ngOnInit() {
     this.loadData();
   }
 
   loadData() {
-    this.http.get<any[]>(`${this.apiUrl}/admin/pickups/`).subscribe(res => this.pickups = res || []);
+    this.http.get<any[]>(`${this.apiUrl}/admin/pickups/`).subscribe(res => {
+      this.pickups = res || [];
+      this.cdr.detectChanges();
+    });
   }
 
   setFilter(type: 'all' | 'today' | 'week' | 'month' | 'custom') {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { AuthService } from '../../core/services/auth.service';
@@ -250,7 +250,7 @@ export class CustomerDashboardComponent implements OnInit {
 
   private apiUrl = '/api/v1';
 
-  constructor(private http: HttpClient, private authService: AuthService, private router: Router) {}
+  constructor(private http: HttpClient, private authService: AuthService, private router: Router, private cdr: ChangeDetectorRef) {}
 
   ngOnInit() {
     this.loadRates();
@@ -268,7 +268,8 @@ export class CustomerDashboardComponent implements OnInit {
 
   loadPickups() {
     this.http.get<any[]>(`${this.apiUrl}/pickups/`).subscribe(res => {
-      this.pickups = res;
+      this.pickups = res || [];
+      this.cdr.detectChanges();
     });
   }
 
@@ -277,6 +278,7 @@ export class CustomerDashboardComponent implements OnInit {
       next: () => {
         alert('Pickup scheduled successfully!');
         this.loadPickups();
+        this.cdr.detectChanges();
       },
       error: (err) => alert('Failed to schedule: ' + err.message)
     });
