@@ -203,6 +203,7 @@ import { FormsModule } from '@angular/forms';
     .p-type { font-weight: 800; color: #0f172a; font-size: 1.2rem; }
     .p-badge { padding: 6px 12px; border-radius: 30px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
     .p-badge.pending { background: #fef3c7; color: #d97706; }
+    .p-badge.confirmed { background: #e0e7ff; color: #4338ca; }
     .p-badge.completed { background: #d1fae5; color: #059669; }
     .p-badge.cancelled { background: #fee2e2; color: #dc2626; }
     .p-date { color: #64748b; font-size: 0.95rem; }

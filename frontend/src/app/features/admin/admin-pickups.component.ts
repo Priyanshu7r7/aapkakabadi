@@ -81,6 +81,7 @@ import { FormsModule } from '@angular/forms';
                 <td>
                   <select class="action-select" [ngModel]="p.status" (ngModelChange)="updatePickupStatus(p.id, $event)">
                     <option value="PENDING">Set Pending</option>
+                    <option value="CONFIRMED">Confirm Pickup</option>
                     <option value="COMPLETED">Mark Completed</option>
                     <option value="CANCELLED">Cancel Pickup</option>
                   </select>
@@ -136,6 +137,7 @@ import { FormsModule } from '@angular/forms';
     /* Badges */
     .status-badge { padding: 6px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; display: inline-block; }
     .status-badge.pending { background: #fef3c7; color: #d97706; }
+    .status-badge.confirmed { background: #e0e7ff; color: #4338ca; }
     .status-badge.completed { background: #d1fae5; color: #059669; }
     .status-badge.cancelled { background: #fee2e2; color: #dc2626; }
     
