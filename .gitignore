@@ -17,6 +17,24 @@ backend/tmp/
 # ===========================
 # ANGULAR FRONTEND
 # ===========================
+# Environments
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Server Scripts & Temp Files
+*.sh
+*.sql
+*.pem
+hash.go
+update_pass.go
+insert_test_data.go
+backend/hash.go
+backend/update_pass.go
+backend/insert_test_data.go
+
 frontend/node_modules/
 frontend/dist/
 frontend/.angular/
