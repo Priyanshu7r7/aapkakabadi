@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
@@ -84,14 +84,17 @@ export class AdminSupportComponent implements OnInit {
   complaints: any[] = [];
   private apiUrl = '/api/v1';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private cdr: ChangeDetectorRef) {}
 
   ngOnInit() {
     this.loadData();
   }
 
   loadData() {
-    this.http.get<any[]>(`${this.apiUrl}/admin/complaints/`).subscribe(res => this.complaints = res || []);
+    this.http.get<any[]>(`${this.apiUrl}/admin/complaints/`).subscribe(res => {
+      this.complaints = res || [];
+      this.cdr.detectChanges();
+    });
   }
 
   updateComplaintStatus(id: string, newStatus: string) {
