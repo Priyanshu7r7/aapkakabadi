@@ -2,13 +2,13 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { AuthService } from '../../core/services/auth.service';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-customer-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterModule],
   template: `
     <div class="dashboard-wrapper">
       <div class="color-blob blob-green"></div>
@@ -21,7 +21,7 @@ import { FormsModule } from '@angular/forms';
           <span>Aapka<strong>Kabadi</strong></span>
         </div>
         <div class="nav-actions">
-          <span class="user-greeting">Welcome back!</span>
+          <a routerLink="/customer/complaints" class="nav-link">My Support</a>
           <button class="btn-logout" (click)="logout()">Logout</button>
         </div>
       </nav>
@@ -117,24 +117,6 @@ import { FormsModule } from '@angular/forms';
         </div>
 
       </div>
-
-      <!-- Beautiful Complaint Modal Overlay -->
-      <div class="modal-overlay" *ngIf="isComplaintModalOpen" (click)="closeComplaintModal()">
-        <div class="modal-content glass-card" (click)="$event.stopPropagation()">
-          <div class="modal-header">
-            <h3>Report an Issue</h3>
-            <button class="btn-close" (click)="closeComplaintModal()">✕</button>
-          </div>
-          <div class="modal-body">
-            <p class="text-muted text-sm mb-4">We are sorry you faced an issue. Please describe the problem in detail and our support team will resolve it for you.</p>
-            <div class="custom-input-group">
-              <label class="custom-label">Description</label>
-              <textarea class="custom-input" [(ngModel)]="complaintDescription" placeholder="What went wrong?" rows="4"></textarea>
-            </div>
-            <button class="btn-primary-gradient w-100" (click)="submitComplaint()" [disabled]="!complaintDescription.trim()">Submit Complaint</button>
-          </div>
-        </div>
-      </div>
     </div>
   `,
   styles: [`
@@ -160,7 +142,8 @@ import { FormsModule } from '@angular/forms';
     .brand-logo { display: flex; align-items: center; gap: 10px; font-size: 1.5rem; color: #0f172a; }
     .logo-icon { width: 35px; height: 35px; background: linear-gradient(135deg, #10b981, #059669); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
     .nav-actions { display: flex; align-items: center; gap: 20px; }
-    .user-greeting { font-weight: 600; color: #475569; }
+    .nav-link { font-weight: 600; color: #64748b; text-decoration: none; transition: color 0.2s; }
+    .nav-link:hover { color: #0f172a; }
     .btn-logout { padding: 8px 16px; border-radius: 10px; border: 2px solid rgba(15,23,42,0.1); background: transparent; font-weight: 600; cursor: pointer; transition: all 0.2s; }
     .btn-logout:hover { background: #0f172a; color: white; border-color: #0f172a; }
 
@@ -243,33 +226,6 @@ import { FormsModule } from '@angular/forms';
 
     .text-muted { color: #64748b; }
     .text-sm { font-size: 0.9rem; }
-    
-    /* Modal Styles */
-    .modal-overlay {
-      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-      background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(8px);
-      z-index: 100; display: flex; align-items: center; justify-content: center;
-      animation: fadeIn 0.2s ease-out;
-    }
-    .modal-content {
-      width: 100%; max-width: 450px; background: white; border-radius: 24px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); border: 1px solid rgba(255,255,255,0.8);
-      overflow: hidden; animation: slideUp 0.3s ease-out;
-    }
-    .modal-header {
-      padding: 20px 25px; border-bottom: 1px solid #f1f5f9; background: #fafafa;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .modal-header h3 { margin: 0; font-size: 1.25rem; font-weight: 800; color: #0f172a; }
-    .btn-close {
-      background: transparent; border: none; font-size: 1.2rem; font-weight: bold;
-      color: #94a3b8; cursor: pointer; transition: color 0.2s;
-    }
-    .btn-close:hover { color: #ef4444; }
-    .modal-body { padding: 25px; background: rgba(255,255,255,0.9); }
-    
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
     @media (max-width: 768px) {
       .dash-nav { padding: 15px 20px; flex-direction: column; gap: 15px; }
@@ -281,18 +237,12 @@ import { FormsModule } from '@angular/forms';
       .r-icon { font-size: 2rem; width: 50px; height: 50px; }
       .r-price { font-size: 1.2rem; }
       .p-header { flex-direction: column; align-items: flex-start; gap: 10px; }
-      .modal-content { margin: 0 20px; }
     }
   `]
 })
 export class CustomerDashboardComponent implements OnInit {
   scrapTypes: any[] = [];
   pickups: any[] = [];
-
-  // Complaint Modal State
-  isComplaintModalOpen = false;
-  activeComplaintPickupId = '';
-  complaintDescription = '';
 
   newPickup = {
     scrap_type_id: '',
@@ -340,33 +290,7 @@ export class CustomerDashboardComponent implements OnInit {
   }
 
   complain(pickupId: string) {
-    this.activeComplaintPickupId = pickupId;
-    this.complaintDescription = '';
-    this.isComplaintModalOpen = true;
-  }
-
-  closeComplaintModal() {
-    this.isComplaintModalOpen = false;
-    this.activeComplaintPickupId = '';
-    this.complaintDescription = '';
-  }
-
-  submitComplaint() {
-    if (!this.complaintDescription.trim()) return;
-
-    this.http.post(`${this.apiUrl}/complaints/`, {
-      pickup_id: this.activeComplaintPickupId,
-      description: this.complaintDescription
-    }).subscribe({
-      next: () => {
-        alert('Complaint filed successfully. Our support team will review it shortly.');
-        this.closeComplaintModal();
-        this.cdr.detectChanges();
-      },
-      error: (err) => {
-        alert('Error filing complaint. Please try again.');
-      }
-    });
+    this.router.navigate(['/customer/complaints'], { queryParams: { pickup_id: pickupId } });
   }
 
   getStatusColor(status: string) {

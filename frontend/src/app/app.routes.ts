@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { LandingPageComponent } from './features/landing/landing-page.component';
 import { LoginComponent } from './features/auth/login.component';
 import { CustomerDashboardComponent } from './features/customer/customer-dashboard.component';
+import { CustomerComplaintsComponent } from './features/customer/customer-complaints.component';
 import { AdminLoginComponent } from './features/auth/admin-login.component';
 
 import { AdminLayoutComponent } from './features/admin/admin-layout.component';
@@ -15,6 +16,7 @@ export const routes: Routes = [
   { path: 'login', component: LoginComponent },
   { path: 'admin/login', component: AdminLoginComponent },
   { path: 'customer', component: CustomerDashboardComponent },
+  { path: 'customer/complaints', component: CustomerComplaintsComponent },
   { 
     path: 'admin', 
     component: AdminLayoutComponent,
