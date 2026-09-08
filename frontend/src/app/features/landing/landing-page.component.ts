@@ -39,11 +39,11 @@ import { HttpClient } from '@angular/common/http';
 
 
 
-    <!-- HERO SECTION -->
-    <header class="hero-premium">
+    <!-- HERO SECTION (TWO-COLUMN REDESIGN) -->
+    <header class="hero-premium-split">
       
-      <!-- Center Content -->
-      <div class="hero-content">
+      <!-- Left Column: The Pitch -->
+      <div class="hero-pitch">
         <div class="pill-badge animate-fade-in">
           <div class="green-dot"></div>
           Bihar Sharif's Premium Scrap Network
@@ -59,21 +59,7 @@ import { HttpClient } from '@angular/common/http';
           Zero haggling, accurate digital weighing, and instant UPI payments straight to your account.
         </p>
 
-        <!-- STRIKING 10x PRICE SHOWCASE -->
-        <div class="hero-price-showcase animate-slide-up" style="animation-delay: 0.3s;" *ngIf="scrapTypes.length > 0">
-           <div class="showcase-card" *ngFor="let rate of scrapTypes.slice(0, 3)">
-               <div class="sc-glow" [ngClass]="getGlowClass(rate.name)"></div>
-               <div class="sc-content">
-                   <div class="sc-icon">{{getEmojiForScrapType(rate.name)}}</div>
-                   <div class="sc-info">
-                       <span class="sc-name">{{rate.name}}</span>
-                       <span class="sc-price">₹{{rate.current_rate_per_kg}}<small>/kg</small></span>
-                   </div>
-               </div>
-           </div>
-        </div>
-
-        <div class="hero-ctas animate-slide-up" style="animation-delay: 0.4s;">
+        <div class="hero-ctas animate-slide-up" style="animation-delay: 0.3s;">
           <a routerLink="/login" [queryParams]="{mode: 'register'}" class="btn-massive-playful">
             <span class="btn-content">
               Schedule Free Pickup
@@ -95,31 +81,36 @@ import { HttpClient } from '@angular/common/http';
         </div>
       </div>
 
-      <!-- Playful Floating Elements -->
-      <div class="floating-gallery">
-        <!-- Dashboard Mockup -->
-        <div class="float-item item-dash">
-          <div class="item-inner">
-            <img src="assets/dashboard.png" alt="Dashboard">
+      <!-- Right Column: The Integrated Price Board -->
+      <div class="hero-board-wrapper animate-slide-up" style="animation-delay: 0.4s;" *ngIf="scrapTypes.length > 0">
+        <div class="hero-price-board">
+          <div class="board-header">
+            <h3>Live Market Rates</h3>
+            <div class="live-indicator"><span class="pulse-dot"></span> Live</div>
+          </div>
+          <div class="board-list">
+            <div class="board-item" *ngFor="let rate of scrapTypes.slice(0, 3)">
+               <div class="bi-icon-wrapper">
+                 <div class="bi-glow" [ngClass]="getGlowClass(rate.name)"></div>
+                 <div class="bi-icon">{{getEmojiForScrapType(rate.name)}}</div>
+               </div>
+               <div class="bi-info">
+                   <span class="bi-name">{{rate.name}}</span>
+               </div>
+               <div class="bi-price">
+                   ₹{{rate.current_rate_per_kg}}<small>/kg</small>
+               </div>
+            </div>
+            <div class="board-item board-more">
+               <span class="more-text">+ more rates updated daily</span>
+            </div>
           </div>
         </div>
-
-        <!-- 3D Recycling Scene -->
-        <div class="float-item item-scene">
-          <div class="item-inner">
-            <img src="assets/hero.png" alt="Recycling">
-          </div>
-        </div>
-
-        <!-- Weighing Scale & Coins -->
-        <div class="float-item item-scale">
-          <div class="item-inner">
-            <img src="assets/scale_coins.png" alt="Scale">
-          </div>
-        </div>
-
+        <!-- Subtle floating background elements behind the board -->
+        <div class="board-backdrop-1"></div>
+        <div class="board-backdrop-2"></div>
       </div>
-
+      
     </header>
 
 
@@ -426,19 +417,16 @@ import { HttpClient } from '@angular/common/http';
 
 
 
-    /* HERO SECTION */
-    .hero-premium {
-      position: relative; z-index: 10;
-      min-height: 75vh;
-      display: flex; align-items: center; justify-content: center;
-      padding: 60px 20px 0; overflow: visible;
+    /* HERO SECTION (SPLIT LAYOUT) */
+    .hero-premium-split {
+      position: relative; z-index: 10; min-height: 85vh;
+      display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 60px;
+      padding: 120px 40px 60px; overflow: visible;
+      max-width: 1400px; margin: 0 auto;
     }
     
-    /* Center Content */
-    .hero-content {
-      text-align: center; max-width: 800px; position: relative; z-index: 20;
-      display: flex; flex-direction: column; align-items: center;
-    }
+    /* Left Pitch */
+    .hero-pitch { text-align: left; position: relative; z-index: 20; }
     
     .pill-badge {
       display: inline-flex; align-items: center; gap: 10px;
@@ -450,8 +438,8 @@ import { HttpClient } from '@angular/common/http';
     .green-dot { width: 8px; height: 8px; background: #10b981; border-radius: 50%; animation: pulse 2s infinite; }
 
     .hero-h1 {
-      font-size: 6.5rem; font-weight: 800; color: #0f172a;
-      line-height: 1.05; letter-spacing: -3px; margin-bottom: 30px;
+      font-size: 5rem; font-weight: 800; color: #0f172a;
+      line-height: 1.05; letter-spacing: -2.5px; margin-bottom: 30px;
     }
     .magic-text {
       background: linear-gradient(135deg, #10b981, #059669, #0ea5e9);
@@ -460,25 +448,23 @@ import { HttpClient } from '@angular/common/http';
     }
 
     .hero-sub {
-      font-size: 1.35rem; color: #475569; line-height: 1.7; max-width: 650px;
-      margin-bottom: 50px; margin-left: auto; margin-right: auto;
+      font-size: 1.25rem; color: #475569; line-height: 1.7; max-width: 550px;
+      margin-bottom: 40px;
     }
 
-    /* Massive Playful Button */
-    .hero-ctas { display: flex; flex-direction: column; align-items: center; gap: 30px; }
+    .hero-ctas { display: flex; align-items: center; gap: 30px; flex-wrap: wrap; }
     
     .btn-massive-playful {
-      display: inline-block; padding: 22px 50px;
+      display: inline-block; padding: 20px 40px;
       background: #10b981; border-radius: 50px;
-      color: white; font-size: 1.35rem; font-weight: 800; text-decoration: none;
+      color: white; font-size: 1.25rem; font-weight: 800; text-decoration: none;
       box-shadow: 0 15px 35px rgba(16,185,129,0.3);
       position: relative; overflow: visible;
       transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
     }
     .btn-massive-playful:hover {
       transform: translateY(-8px) scale(1.05);
-      box-shadow: 0 25px 45px rgba(16,185,129,0.4);
-      background: #0ea5e9; /* Playful color change on hover */
+      box-shadow: 0 25px 45px rgba(16,185,129,0.4); background: #0ea5e9;
     }
     .btn-massive-playful .btn-content { display: flex; align-items: center; gap: 12px; position: relative; z-index: 2; }
     .btn-massive-playful .btn-arrow { display: inline-block; transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
@@ -497,60 +483,66 @@ import { HttpClient } from '@angular/common/http';
     .proof-text .stars { color: #f59e0b; font-size: 1rem; line-height: 1; margin-bottom: 2px; }
     .proof-text span { color: #64748b; font-size: 0.9rem; font-weight: 600; }
 
-    /* FLOATING GALLERY (Playful Hover Cards) */
-    .floating-gallery { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
-    .float-item, .float-tag { position: absolute; pointer-events: auto; }
+    /* Right Board */
+    .hero-board-wrapper {
+      position: relative; width: 100%; display: flex; justify-content: flex-end;
+    }
+    .board-backdrop-1 {
+      position: absolute; top: -10%; right: -10%; width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(16,185,129,0.2) 0%, rgba(16,185,129,0) 70%);
+      z-index: 1; border-radius: 50%;
+    }
+    .board-backdrop-2 {
+      position: absolute; bottom: -20%; left: -10%; width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(14,165,233,0.15) 0%, rgba(14,165,233,0) 70%);
+      z-index: 1; border-radius: 50%;
+    }
+    .hero-price-board {
+      background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(30px);
+      border: 1px solid rgba(255,255,255,0.9); border-radius: 32px;
+      padding: 40px; width: 100%; max-width: 550px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.08), inset 0 2px 0 rgba(255,255,255,1);
+      position: relative; z-index: 10;
+      transform: perspective(1000px) rotateY(-5deg);
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .hero-price-board:hover {
+      transform: perspective(1000px) rotateY(0deg) translateY(-10px);
+    }
     
-    .item-inner {
-      background: white; border-radius: 24px; padding: 8px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.08); border: 1px solid rgba(255,255,255,0.8);
-      transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      transform-style: preserve-3d;
-      perspective: 1000px;
+    .board-header {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;
+      padding-bottom: 20px; border-bottom: 1px solid rgba(0,0,0,0.05);
     }
-    .item-inner img { border-radius: 16px; width: 100%; display: block; }
+    .board-header h3 { font-size: 1.5rem; font-weight: 800; color: #0f172a; margin: 0; }
+    .live-indicator {
+      display: flex; align-items: center; gap: 8px; font-weight: 700; color: #10b981;
+      font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;
+      background: rgba(16,185,129,0.1); padding: 6px 16px; border-radius: 20px;
+    }
     
-    /* Playful Hover State for Images */
-    .float-item:hover .item-inner {
-      transform: scale(1.2) rotate(0deg) translateY(-20px) !important;
-      box-shadow: 0 40px 80px rgba(16,185,129,0.25);
-      z-index: 100;
+    .board-list { display: flex; flex-direction: column; gap: 16px; }
+    .board-item {
+      display: flex; align-items: center; justify-content: space-between;
+      background: white; border-radius: 20px; padding: 16px 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.04);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
-
-    .item-dash { width: 280px; top: 15%; left: 4%; animation: float1 10s ease-in-out infinite alternate; }
-    .item-dash .item-inner { transform: rotate(-8deg); }
+    .board-item:hover { transform: scale(1.02); box-shadow: 0 15px 30px rgba(0,0,0,0.06); }
+    .bi-icon-wrapper { position: relative; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; }
+    .bi-glow { position: absolute; inset: -10px; border-radius: 50%; filter: blur(15px); opacity: 0.3; }
+    .bi-icon { font-size: 2rem; position: relative; z-index: 2; }
+    .cg-orange { background: #f59e0b; } .cg-green { background: #10b981; } .cg-slate { background: #64748b; }
     
-    .item-scene { width: 320px; top: 8%; right: 4%; animation: float2 12s ease-in-out infinite alternate-reverse; }
-    .item-scene .item-inner { transform: rotate(6deg); }
+    .bi-info { flex: 1; margin-left: 20px; display: flex; flex-direction: column; text-align: left; }
+    .bi-name { font-size: 1.1rem; font-weight: 800; color: #334155; }
     
-    .item-scale { width: 240px; bottom: 15%; right: 10%; animation: float3 9s ease-in-out infinite alternate; }
-    .item-scale .item-inner { transform: rotate(-5deg); }
-
-    /* STRIKING 10x PRICE SHOWCASE */
-    .hero-price-showcase {
-      display: flex; justify-content: center; gap: 20px;
-      margin: 40px 0; width: 100%; flex-wrap: wrap; z-index: 20; position: relative;
-    }
-    .showcase-card {
-      position: relative; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 1); border-radius: 20px; padding: 20px 24px;
-      display: flex; align-items: center; box-shadow: 0 20px 40px rgba(0,0,0,0.08), inset 0 2px 0 rgba(255,255,255,1);
-      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); overflow: hidden; min-width: 220px;
-    }
-    .showcase-card:hover {
-      transform: translateY(-8px) scale(1.05);
-      box-shadow: 0 30px 60px rgba(16,185,129,0.15), inset 0 2px 0 rgba(255,255,255,1);
-    }
-    .sc-glow {
-      position: absolute; width: 100px; height: 100px; border-radius: 50%;
-      filter: blur(40px); opacity: 0.5; top: -20px; right: -20px; pointer-events: none;
-    }
-    .sc-content { display: flex; align-items: center; gap: 16px; position: relative; z-index: 2; width: 100%; text-align: left; }
-    .sc-icon { font-size: 2.5rem; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); }
-    .sc-info { display: flex; flex-direction: column; }
-    .sc-name { font-size: 0.95rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
-    .sc-price { font-size: 1.8rem; font-weight: 900; color: #0f172a; line-height: 1; }
-    .sc-price small { font-size: 1rem; color: #94a3b8; font-weight: 600; }
+    .bi-price { font-size: 1.6rem; font-weight: 900; color: #0f172a; text-align: right; }
+    .bi-price small { font-size: 1rem; color: #94a3b8; font-weight: 600; }
+    
+    .board-more { background: transparent; box-shadow: none; border: 2px dashed rgba(0,0,0,0.1); justify-content: center; }
+    .board-more:hover { transform: none; box-shadow: none; border-color: rgba(16,185,129,0.4); background: rgba(16,185,129,0.02); }
+    .more-text { font-weight: 700; color: #64748b; font-size: 1rem; }
 
     /* PROCESS SECTION REDESIGN (Glassmorphic) */
     .section-process {
@@ -822,15 +814,13 @@ import { HttpClient } from '@angular/common/http';
 
     /* RESPONSIVE */
     @media (max-width: 1200px) {
+      .hero-premium-split { grid-template-columns: 1fr; text-align: center; padding-top: 80px; gap: 40px; }
+      .hero-pitch { display: flex; flex-direction: column; align-items: center; }
+      .hero-ctas { justify-content: center; }
+      .hero-board-wrapper { justify-content: center; }
+      
       .premium-nav { padding: 24px 40px; }
       .nav-menu { gap: 25px; }
-
-      .floating-gallery { display: block; opacity: 0.6; } /* Reduce opacity so they don't distract */
-      .item-dash { width: 200px; left: 1%; top: 10%; }
-      .item-scene { width: 220px; right: 1%; top: 5%; }
-      .item-scale { width: 160px; right: 2%; bottom: 20%; }
-      .tag-1 { left: 5%; top: 40%; transform: scale(0.8); }
-      .tag-2 { left: 2%; bottom: 15%; transform: scale(0.8); }
 
       .hero-h1 { font-size: 4.5rem; }
       .glass-process-grid, .prices-grid, .impact-grid { grid-template-columns: 1fr; }
@@ -847,16 +837,8 @@ import { HttpClient } from '@angular/common/http';
       
       .footer-links-grid { grid-template-columns: 1fr 1fr; }
       .footer-brand-col { grid-column: span 2; margin-bottom: 30px; }
-      .floating-gallery { opacity: 0.3; } /* Fade out more on smaller tablets */
     }
     @media (max-width: 768px) {
-      .floating-gallery { display: block; opacity: 0.15; pointer-events: none; } /* Show faintly in background */
-      .item-dash { width: 120px; left: -10px; top: 5%; }
-      .item-scene { width: 150px; right: -10px; top: 2%; }
-      .item-scale { width: 100px; right: 5%; bottom: 10%; }
-      .tag-1 { left: 2%; top: 30%; transform: scale(0.6); }
-      .tag-2 { left: 2%; bottom: 20%; transform: scale(0.6); }
-
       .section { padding: 60px 20px; }
       .premium-nav { padding: 15px 20px; }
       .nav-brand { font-size: 1.2rem; }
@@ -864,7 +846,7 @@ import { HttpClient } from '@angular/common/http';
       .hero-h1 { font-size: 3rem; margin-bottom: 20px; letter-spacing: -1px; }
       .hero-sub { font-size: 1.1rem; margin-bottom: 30px; }
       .btn-massive-playful { padding: 16px 30px; font-size: 1.1rem; }
-      .hero-premium { padding-top: 40px; min-height: auto; padding-bottom: 60px; }
+      .hero-premium-split { padding-top: 40px; min-height: auto; padding-bottom: 60px; }
       .hero-social-proof { flex-direction: column; text-align: center; }
       .section-title { font-size: 2.2rem; }
       .section-subtitle { font-size: 1rem; margin-bottom: 40px; }
