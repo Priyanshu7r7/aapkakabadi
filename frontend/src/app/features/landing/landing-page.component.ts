@@ -101,9 +101,7 @@ import { HttpClient } from '@angular/common/http';
                    ₹{{rate.current_rate_per_kg}}<small>/kg</small>
                </div>
             </div>
-            <div class="board-item board-more">
-               <span class="more-text">+ more rates updated daily</span>
-            </div>
+
           </div>
         </div>
         <!-- Subtle floating background elements behind the board -->
@@ -540,9 +538,7 @@ import { HttpClient } from '@angular/common/http';
     .bi-price { font-size: 1.6rem; font-weight: 900; color: #0f172a; text-align: right; }
     .bi-price small { font-size: 1rem; color: #94a3b8; font-weight: 600; }
     
-    .board-more { background: transparent; box-shadow: none; border: 2px dashed rgba(0,0,0,0.1); justify-content: center; }
-    .board-more:hover { transform: none; box-shadow: none; border-color: rgba(16,185,129,0.4); background: rgba(16,185,129,0.02); }
-    .more-text { font-weight: 700; color: #64748b; font-size: 1rem; }
+
 
     /* PROCESS SECTION REDESIGN (Glassmorphic) */
     .section-process {
