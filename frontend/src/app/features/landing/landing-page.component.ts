@@ -31,8 +31,7 @@ import { HttpClient } from '@angular/common/http';
       </div>
       <div class="nav-actions">
         <a routerLink="/login" [queryParams]="{mode: 'register'}" class="nav-btn-playful">
-          <span class="btn-text">Get Started</span>
-          <span class="btn-hover-bg"></span>
+          Get Started
         </a>
       </div>
     </nav>
@@ -399,19 +398,19 @@ import { HttpClient } from '@angular/common/http';
     .hover-underline:hover { color: #0f172a; }
 
     .nav-btn-playful {
-      position: relative; display: inline-block; padding: 12px 28px;
-      border-radius: 30px; background: transparent; text-decoration: none;
-      border: 2px solid #0f172a; color: #0f172a; font-weight: 700;
-      transition: color 0.3s ease;
+      position: relative; display: inline-flex; align-items: center; justify-content: center;
+      padding: 10px 24px; border-radius: 30px; 
+      background: linear-gradient(135deg, #10b981, #0ea5e9);
+      color: white; font-weight: 700; text-decoration: none;
+      box-shadow: 0 4px 15px rgba(16,185,129,0.3);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border: none;
     }
-    .nav-btn-playful .btn-text { position: relative; z-index: 2; }
-    .nav-btn-playful .btn-hover-bg {
-      position: absolute; bottom: 0; left: 0; width: 100%; height: 0%;
-      background: #0f172a; z-index: 1; transition: height 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-      border-radius: 28px;
+    .nav-btn-playful:hover { 
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(14,165,233,0.4);
+      color: white;
     }
-    .nav-btn-playful:hover { color: white; }
-    .nav-btn-playful:hover .btn-hover-bg { height: 100%; top: 0; bottom: auto; }
 
 
 
@@ -839,6 +838,7 @@ import { HttpClient } from '@angular/common/http';
       .premium-nav { padding: 15px 20px; }
       .nav-brand { font-size: 1.2rem; }
       .nav-menu { display: none; }
+      .nav-btn-playful { padding: 8px 16px; font-size: 0.9rem; }
       .hero-h1 { font-size: 3rem; margin-bottom: 20px; letter-spacing: -1px; }
       .hero-sub { font-size: 1.1rem; margin-bottom: 30px; }
       .btn-massive-playful { padding: 16px 30px; font-size: 1.1rem; }
