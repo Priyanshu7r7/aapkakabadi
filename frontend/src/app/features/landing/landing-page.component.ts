@@ -59,7 +59,21 @@ import { HttpClient } from '@angular/common/http';
           Zero haggling, accurate digital weighing, and instant UPI payments straight to your account.
         </p>
 
-        <div class="hero-ctas animate-slide-up" style="animation-delay: 0.3s;">
+        <!-- STRIKING 10x PRICE SHOWCASE -->
+        <div class="hero-price-showcase animate-slide-up" style="animation-delay: 0.3s;" *ngIf="scrapTypes.length > 0">
+           <div class="showcase-card" *ngFor="let rate of scrapTypes.slice(0, 3)">
+               <div class="sc-glow" [ngClass]="getGlowClass(rate.name)"></div>
+               <div class="sc-content">
+                   <div class="sc-icon">{{getEmojiForScrapType(rate.name)}}</div>
+                   <div class="sc-info">
+                       <span class="sc-name">{{rate.name}}</span>
+                       <span class="sc-price">₹{{rate.current_rate_per_kg}}<small>/kg</small></span>
+                   </div>
+               </div>
+           </div>
+        </div>
+
+        <div class="hero-ctas animate-slide-up" style="animation-delay: 0.4s;">
           <a routerLink="/login" [queryParams]="{mode: 'register'}" class="btn-massive-playful">
             <span class="btn-content">
               Schedule Free Pickup
@@ -76,18 +90,6 @@ import { HttpClient } from '@angular/common/http';
             <div class="proof-text">
               <div class="stars">★★★★★</div>
               <span>Trusted by 500+ locals</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Live Prices Widget in Hero -->
-        <div class="hero-live-prices animate-slide-up" style="animation-delay: 0.4s;" *ngIf="scrapTypes.length > 0">
-          <div class="hlp-title">Live Rates Today <span class="pulse-dot"></span></div>
-          <div class="hlp-row">
-            <div class="hlp-item" *ngFor="let rate of scrapTypes.slice(0, 3)">
-              <span class="hlp-icon">{{getEmojiForScrapType(rate.name)}}</span>
-              <span class="hlp-name">{{rate.name}}</span>
-              <span class="hlp-price">₹{{rate.current_rate_per_kg}}</span>
             </div>
           </div>
         </div>
@@ -524,42 +526,31 @@ import { HttpClient } from '@angular/common/http';
     .item-scale { width: 240px; bottom: 15%; right: 10%; animation: float3 9s ease-in-out infinite alternate; }
     .item-scale .item-inner { transform: rotate(-5deg); }
 
-    /* Hero Live Prices Widget */
-    .hero-live-prices {
-      margin-top: 40px;
-      background: rgba(255, 255, 255, 0.6);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      border-radius: 24px;
-      padding: 16px 24px;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.05);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      width: 100%;
-      max-width: 500px;
+    /* STRIKING 10x PRICE SHOWCASE */
+    .hero-price-showcase {
+      display: flex; justify-content: center; gap: 20px;
+      margin: 40px 0; width: 100%; flex-wrap: wrap; z-index: 20; position: relative;
     }
-    .hlp-title {
-      font-size: 0.85rem; font-weight: 700; color: #64748b; text-transform: uppercase;
-      letter-spacing: 1px; display: flex; align-items: center; gap: 6px;
+    .showcase-card {
+      position: relative; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 1); border-radius: 20px; padding: 20px 24px;
+      display: flex; align-items: center; box-shadow: 0 20px 40px rgba(0,0,0,0.08), inset 0 2px 0 rgba(255,255,255,1);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); overflow: hidden; min-width: 220px;
     }
-    .pulse-dot {
-      width: 8px; height: 8px; background: #10b981; border-radius: 50%;
-      animation: pulse 2s infinite;
+    .showcase-card:hover {
+      transform: translateY(-8px) scale(1.05);
+      box-shadow: 0 30px 60px rgba(16,185,129,0.15), inset 0 2px 0 rgba(255,255,255,1);
     }
-    .hlp-row {
-      display: flex; justify-content: center; gap: 20px; width: 100%; flex-wrap: wrap;
+    .sc-glow {
+      position: absolute; width: 100px; height: 100px; border-radius: 50%;
+      filter: blur(40px); opacity: 0.5; top: -20px; right: -20px; pointer-events: none;
     }
-    .hlp-item {
-      display: flex; align-items: center; gap: 8px;
-      background: white; padding: 8px 16px; border-radius: 16px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
-      border: 1px solid rgba(0,0,0,0.05);
-    }
-    .hlp-icon { font-size: 1.2rem; }
-    .hlp-name { font-weight: 600; color: #475569; font-size: 0.95rem; text-transform: capitalize; }
-    .hlp-price { font-weight: 800; color: #10b981; font-size: 1rem; }
+    .sc-content { display: flex; align-items: center; gap: 16px; position: relative; z-index: 2; width: 100%; text-align: left; }
+    .sc-icon { font-size: 2.5rem; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); }
+    .sc-info { display: flex; flex-direction: column; }
+    .sc-name { font-size: 0.95rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
+    .sc-price { font-size: 1.8rem; font-weight: 900; color: #0f172a; line-height: 1; }
+    .sc-price small { font-size: 1rem; color: #94a3b8; font-weight: 600; }
 
     /* PROCESS SECTION REDESIGN (Glassmorphic) */
     .section-process {
